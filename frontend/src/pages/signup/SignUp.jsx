@@ -28,7 +28,7 @@ const SignUp = () =>{
 
         await registerUser(userName, email, password);
         
-        navigate('/login');
+        navigate('/');
 
     }
 

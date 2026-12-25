@@ -8,8 +8,9 @@ const useAuthStore = create((set)=>({
     error:null,
 
     registerUser:async (userName,email,password) => {
+        set({error:null});
         try{
-            const response = await fetch(`${api}usercollections/register`,{
+            const response = await fetch(`${API_BASE_URL}usercollections/register`,{
                 method:'POST',
                 headers:{
                     'Content-Type':'application/json'
@@ -19,7 +20,14 @@ const useAuthStore = create((set)=>({
 
             if(!response.ok) throw new Error("failed to register");
 
+            const data = await response.json();
 
+            set({user:data, token:data.token});
+            
+            localStorage.setItem('token',data.token);
+            localStorage.setItem('user',JSON.stringify(data));
+
+            set({token:data.token,error:null,user:data});
             
         }
         catch(err){
@@ -28,6 +36,7 @@ const useAuthStore = create((set)=>({
     },
 
     loginUser:async (email,password) => {
+        set({error:null});
         try{
             const response = await fetch(`${API_BASE_URL}usercollections/login`,{
                 method:'POST',
@@ -41,14 +50,14 @@ const useAuthStore = create((set)=>({
             
             const data = await response.json();
             
-            set({user:data, token:data.token});
             
             localStorage.setItem('token',data.token);
             localStorage.setItem('user',JSON.stringify(data));
+            set({token:data.token,error:null,user:data});
             
         }
         catch(err){
-
+            console.log(err.message);
         }
     },
 

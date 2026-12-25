@@ -1,10 +1,11 @@
-import EditComponent from "../../components/editTask/EditComp";
+import EditComponent from "../../components/EditComp.jsx";
 import styles from '../home/home.module.css';
-import ListItem from "../../components/listItem/ListItem";
+import ListItem from "../../components/ListItem.jsx";
 import { useEffect, useState } from "react";
 import useTaskStore from "../../store/taskStore.js";
 import useAuthStore from "../../store/authStore.js";
-import { Await, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
+import Button from "../../components/Button.jsx";
 
 const Home = () =>{
     
@@ -79,9 +80,8 @@ const Home = () =>{
                         placeholder="enter description"
                         onChange={(e)=>setDescription(e.target.value)} value={description}/>
 
-                        <button onClick={addTask}> 
-                            add
-                        </button>
+                        <Button text={"Add"} style={"bg-blue-400 p-2 rounded shadow-md font-bold transition-transform duration-300 hover:-translate-y-1.5 cursor-pointer"} onClick={addTask} type={""}/>
+                        
                     </div>
 
                     <div className={styles.taskList}>
